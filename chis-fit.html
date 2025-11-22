@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHI'S FIT | The Ethereal Edit</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* --- ETHEREAL PALETTE --- */
+        :root {
+            --soft-pink: #FFF0F5;   /* Lavender Blush */
+            --rose-gold: #B78B83;   /* Muted Rose */
+            --deep-charcoal: #2A2426; 
+            --pearl-white: #FFFFFF;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--soft-pink);
+            color: var(--deep-charcoal);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; }
+
+        /* --- CUSTOM CURSOR (Desktop Only) --- */
+        @media (min-width: 768px) {
+            #cursor-dot {
+                width: 12px; height: 12px; background-color: var(--rose-gold);
+                border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999;
+                transition: transform 0.15s ease-out; mix-blend-mode: multiply;
+            }
+        }
+
+        /* --- MOBILE MENU --- */
+        #mobile-menu {
+            clip-path: circle(0% at 100% 0);
+            transition: clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #mobile-menu.active {
+            clip-path: circle(150% at 100% 0);
+        }
+
+        /* --- ANIMATION UTILITIES --- */
+        .img-hover-zoom { overflow: hidden; }
+        .img-hover-zoom img { transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1); }
+        .img-hover-zoom:hover img { transform: scale(1.1); }
+
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- 3D CORE ANIMATION --- */
+        @keyframes slow-spin {
+            from { transform: scale(1.2) rotate(0deg); }
+            to { transform: scale(1.2) rotate(360deg); }
+        }
+        .animate-slow-spin {
+            animation: slow-spin 120s linear infinite; /* Very slow, elegant rotation */
+        }
+
+        /* --- FORM STYLING --- */
+        .input-line {
+            background: transparent; border-bottom: 1px solid #ccc;
+            padding: 12px 0; width: 100%; outline: none; transition: border-color 0.3s;
+        }
+        .input-line:focus { border-color: var(--rose-gold); }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot" class="hidden md:block"></div>
+
+    <nav class="fixed top-0 w-full z-50 px-6 md:px-12 py-6 flex justify-between items-center transition-all duration-500" id="navbar">
+        <a href="#" class="text-2xl md:text-3xl serif italic font-bold tracking-wider z-50 relative text-[#2A2426]">Chi's Fit.</a>
+        
+        <div class="hidden md:flex gap-12 text-xs font-medium tracking-[0.2em] uppercase">
+            <a href="#story" class="hover:text-[#B78B83] transition-colors">Our Story</a>
+            <a href="#collections" class="hover:text-[#B78B83] transition-colors">Collections</a>
+            <a href="#contact" class="hover:text-[#B78B83] transition-colors">Contact Us</a>
+        </div>
+
+        <div class="flex items-center gap-6 z-50 relative">
+            <span class="hidden md:block text-xs tracking-widest cursor-pointer hover:text-[#B78B83]">CART (0)</span>
+            
+            <button class="md:hidden text-[#2A2426] focus:outline-none" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-[#fff5f8] z-40 flex flex-col justify-center items-center text-center md:hidden">
+        <div class="flex flex-col gap-8">
+            <a href="#story" onclick="toggleMobileMenu()" class="serif text-5xl italic text-[#2A2426] hover:text-[#B78B83] transition-colors">Our Story</a>
+            <a href="#collections" onclick="toggleMobileMenu()" class="serif text-5xl italic text-[#2A2426] hover:text-[#B78B83] transition-colors">Collections</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="serif text-5xl italic text-[#2A2426] hover:text-[#B78B83] transition-colors">Contact</a>
+        </div>
+        <div class="mt-12 text-xs tracking-[0.2em] uppercase text-gray-400">
+            Follow Us @ChisFit
+        </div>
+        <button class="absolute top-6 right-6" onclick="toggleMobileMenu()">
+            <i data-lucide="x" class="w-8 h-8 text-[#2A2426]"></i>
+        </button>
+    </div>
+
+
+    <section class="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        
+        <div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center">
+            <img src="ethereal-core.jpg" 
+                 alt="Chi's Fit Ethereal Core" 
+                 class="w-full h-full object-cover opacity-40 mix-blend-multiply animate-slow-spin filter contrast-125 saturate-50">
+        </div>
+
+        <div class="relative z-10 text-center px-6">
+            <div class="overflow-hidden mb-4">
+                <p class="anim-text-reveal text-xs tracking-[0.3em] uppercase text-gray-500">Est. 2025 • Lagos, Nigeria</p>
+            </div>
+            
+            <h1 class="serif text-6xl md:text-9xl text-[#2A2426] leading-[0.95] mb-8">
+                <div class="overflow-hidden"><span class="anim-hero-title block">Sculpt Your</span></div>
+                <div class="overflow-hidden"><span class="anim-hero-title block italic text-[#B78B83]">Confidence.</span></div>
+            </h1>
+
+            <p class="anim-fade-in text-sm md:text-base text-gray-600 font-light leading-relaxed max-w-md mx-auto mb-10 bg-white/30 backdrop-blur-sm p-4 rounded-xl shadow-sm">
+                High-performance activewear engineered for the woman who does it all. 
+                Where aesthetic luxury meets functional strength.
+            </p>
+            
+            <a href="#collections" class="anim-fade-in inline-block px-8 py-4 bg-[#2A2426] text-white text-xs font-medium tracking-widest uppercase rounded-full hover:bg-[#B78B83] transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                Shop The Drop
+            </a>
+        </div>
+
+        <div class="absolute bottom-20 right-10 w-32 md:w-56 aspect-[3/4] hidden sm:block glass-card p-2 rounded rotate-3 opacity-0 anim-img-reveal">
+            <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover rounded" alt="Yoga">
+        </div>
+        <div class="absolute top-32 left-10 w-24 md:w-48 aspect-[3/4] hidden sm:block glass-card p-2 rounded -rotate-2 opacity-0 anim-img-reveal">
+            <img src="https://images.unsplash.com/photo-1571769267292-e24dfadebbdc?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover rounded" alt="Stretch">
+        </div>
+    </section>
+
+
+    <div class="py-4 bg-[#2A2426] text-[#FFF0F5] border-y border-white/10 marquee-container">
+        <div class="marquee-content text-xs md:text-sm tracking-[0.5em] uppercase font-medium">
+            CONFIDENCE • STRENGTH • GRACE • PERFORMANCE • LUXURY • CHI'S FIT • CONFIDENCE • STRENGTH • GRACE • PERFORMANCE • LUXURY • CHI'S FIT •
+        </div>
+    </div>
+
+
+    <section id="story" class="py-24 px-6 md:px-12">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="relative scroll-reveal-left">
+                <div class="w-full h-[500px] md:h-[600px] overflow-hidden rounded-t-[10rem] rounded-b-lg">
+                    <img src="https://images.unsplash.com/photo-1552674605-5d2178b84916?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" alt="Our Story">
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-[#B78B83] rounded-full flex items-center justify-center text-white text-xs text-center p-4 leading-tight font-medium hidden md:flex">
+                    Built by Women <br> for Women
+                </div>
+            </div>
+
+            <div class="space-y-8 scroll-reveal-right">
+                <span class="text-xs tracking-[0.3em] text-[#B78B83] uppercase">The Philosophy</span>
+                <h2 class="serif text-4xl md:text-6xl leading-none text-[#2A2426]">
+                    More Than Just <br> <span class="italic text-gray-400">Fabric.</span>
+                </h2>
+                <p class="text-gray-600 font-light leading-relaxed text-lg">
+                    Chi's Fit was born from a simple realization: activewear shouldn't force you to choose between looking good and training hard.
+                </p>
+                <p class="text-gray-600 font-light leading-relaxed text-lg">
+                    We design "Aesthetic Armor"—pieces that hold you in, lift you up, and move with your body's natural rhythm. Whether you're running a marathon or running a business, we want you to feel unstoppable.
+                </p>
+                <div class="pt-4">
+                    <a href="#collections" class="text-xs tracking-widest border-b border-[#2A2426] pb-1 hover:text-[#B78B83] hover:border-[#B78B83] transition-colors uppercase">Read The Full Manifesto</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="collections" class="py-24 px-6 md:px-12 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-fade-up">
+                <span class="text-xs tracking-[0.3em] text-gray-400 uppercase">The Armory</span>
+                <h2 class="serif text-4xl md:text-5xl mt-4 mb-4 text-[#2A2426]">Current Favorites</h2>
+                <div class="w-12 h-px bg-[#B78B83] mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <div class="group cursor-pointer product-card">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden bg-[#f7f7f7] rounded-sm mb-4">
+                        <span class="absolute top-3 left-3 bg-[#2A2426] text-white text-[10px] px-3 py-1 uppercase tracking-widest z-10">Best Seller</span>
+                        <img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Leggings">
+                        <div class="absolute bottom-0 left-0 w-full bg-white/90 py-3 text-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="text-xs uppercase tracking-widest font-bold hover:text-[#B78B83]">Quick Add</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start px-1">
+                        <div>
+                            <h3 class="serif text-xl italic">The Sculpt Legging</h3>
+                            <p class="text-xs text-gray-500 mt-1">Rose Dust / High Waist</p>
+                        </div>
+                        <span class="serif text-lg">$88</span>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer product-card md:translate-y-12">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden bg-[#f7f7f7] rounded-sm mb-4">
+                        <span class="absolute top-3 left-3 bg-[#B78B83] text-white text-[10px] px-3 py-1 uppercase tracking-widest z-10">New</span>
+                        <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Bra">
+                        <div class="absolute bottom-0 left-0 w-full bg-white/90 py-3 text-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="text-xs uppercase tracking-widest font-bold hover:text-[#B78B83]">Quick Add</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start px-1">
+                        <div>
+                            <h3 class="serif text-xl italic">Halo Sports Bra</h3>
+                            <p class="text-xs text-gray-500 mt-1">Pearl White / Low Impact</p>
+                        </div>
+                        <span class="serif text-lg">$54</span>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer product-card">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden bg-[#f7f7f7] rounded-sm mb-4">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Jacket">
+                        <div class="absolute bottom-0 left-0 w-full bg-white/90 py-3 text-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="text-xs uppercase tracking-widest font-bold hover:text-[#B78B83]">Quick Add</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start px-1">
+                        <div>
+                            <h3 class="serif text-xl italic">Warm-Up Jacket</h3>
+                            <p class="text-xs text-gray-500 mt-1">Midnight / Thermal</p>
+                        </div>
+                        <span class="serif text-lg">$110</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-24 px-6 bg-[#F9F5F2]">
+        <div class="max-w-4xl mx-auto text-center">
+            <i data-lucide="quote" class="w-8 h-8 text-[#B78B83] mx-auto mb-6 opacity-50"></i>
+            
+            <div class="relative overflow-hidden h-48">
+                <div class="absolute w-full transition-opacity duration-500 opacity-100 testimonial-slide">
+                    <h3 class="serif text-2xl md:text-4xl italic text-[#2A2426] leading-relaxed mb-6">
+                        "Finally, leggings that don't roll down when I squat. The fabric feels like second skin. I've never felt more confident at the gym."
+                    </h3>
+                    <p class="text-xs tracking-widest uppercase font-bold">— Sarah A., Lagos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact" class="py-24 px-6 md:px-12 bg-[#2A2426] text-[#FFF0F5]">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20">
+            
+            <div class="space-y-8">
+                <span class="text-xs tracking-[0.3em] text-[#B78B83] uppercase">Get In Touch</span>
+                <h2 class="serif text-5xl md:text-6xl leading-none">
+                    Let's Build <br> <span class="italic text-gray-400">Together.</span>
+                </h2>
+                <p class="text-gray-400 font-light leading-relaxed">
+                    Have a question about sizing, shipping, or just want to say hi? We're always here for our community.
+                </p>
+                
+                <div class="space-y-4 pt-8">
+                    <div class="flex items-center gap-4 text-sm tracking-wider">
+                        <i data-lucide="mail" class="w-4 h-4 text-[#B78B83]"></i>
+                        hello@chisfit.com
+                    </div>
+                    <div class="flex items-center gap-4 text-sm tracking-wider">
+                        <i data-lucide="instagram" class="w-4 h-4 text-[#B78B83]"></i>
+                        @chisfit
+                    </div>
+                </div>
+            </div>
+
+            <form class="space-y-8 p-8 border border-white/10 rounded-lg bg-white/5 backdrop-blur-sm">
+                <div>
+                    <label class="text-xs tracking-widest uppercase text-gray-500 block mb-2">Name</label>
+                    <input type="text" class="w-full bg-transparent border-b border-gray-600 py-2 text-white outline-none focus:border-[#B78B83] transition-colors">
+                </div>
+                <div>
+                    <label class="text-xs tracking-widest uppercase text-gray-500 block mb-2">Email</label>
+                    <input type="email" class="w-full bg-transparent border-b border-gray-600 py-2 text-white outline-none focus:border-[#B78B83] transition-colors">
+                </div>
+                <div>
+                    <label class="text-xs tracking-widest uppercase text-gray-500 block mb-2">Message</label>
+                    <textarea rows="3" class="w-full bg-transparent border-b border-gray-600 py-2 text-white outline-none focus:border-[#B78B83] transition-colors"></textarea>
+                </div>
+                <button class="w-full py-4 bg-[#FFF0F5] text-[#2A2426] text-xs font-bold uppercase tracking-widest hover:bg-[#B78B83] hover:text-white transition-colors">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+    </section>
+
+
+    <section class="py-20 px-6 text-center bg-white">
+        <h2 class="serif text-3xl md:text-4xl italic text-[#2A2426] mb-4">Join The Inner Circle</h2>
+        <p class="text-gray-500 text-sm mb-8">Early access to drops, wellness tips, and exclusive events.</p>
+        <div class="max-w-md mx-auto flex border-b border-gray-300 pb-2">
+            <input type="email" placeholder="Your Email Address" class="flex-grow outline-none text-sm bg-transparent">
+            <button class="text-xs tracking-widest font-bold text-[#B78B83] uppercase">Subscribe</button>
+        </div>
+    </section>
+
+
+    <footer class="py-12 bg-[#FFF0F5] text-center border-t border-gray-200">
+        <h2 class="serif text-6xl md:text-9xl opacity-10 italic select-none text-[#2A2426]">CHI'S FIT</h2>
+        <div class="flex flex-col md:flex-row justify-center gap-4 md:gap-8 mt-[-10px] relative z-10 text-[10px] tracking-widest text-gray-500 uppercase">
+            <p>© 2025 Chi's Fit. All Rights Reserved.</p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="hover:text-[#B78B83]">Privacy</a>
+                <a href="#" class="hover:text-[#B78B83]">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+        
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- MOBILE MENU LOGIC ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+            
+            // Animate links when menu opens
+            if(menu.classList.contains('active')) {
+                gsap.fromTo('#mobile-menu a', 
+                    {y: 50, opacity: 0},
+                    {y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out", delay: 0.2}
+                );
+            }
+        }
+
+        // --- CUSTOM CURSOR ---
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            const cursor = document.getElementById('cursor-dot');
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            
+            // Link Hover Effect
+            document.querySelectorAll('a, button, .product-card, input').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'scale(3)';
+                    cursor.style.opacity = '0.5';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'scale(1)';
+                    cursor.style.opacity = '1';
+                });
+            });
+        }
+
+        // --- ANIMATIONS ---
+        
+        // Hero Reveal
+        const heroTl = gsap.timeline();
+        heroTl.from('.anim-hero-title', { y: 100, duration: 1.5, ease: "power4.out", stagger: 0.15 })
+              .from('.anim-text-reveal', { opacity: 0, y: 20, duration: 1 }, "-=1")
+              .from('.anim-fade-in', { opacity: 0, y: 20, duration: 1, stagger: 0.2 }, "-=0.8")
+              .to('.anim-img-reveal', { opacity: 1, duration: 1.5, stagger: 0.3 }, "-=1");
+
+        // Our Story Reveal
+        gsap.from('.scroll-reveal-left', {
+            scrollTrigger: { trigger: '#story', start: "top 75%" },
+            x: -50, opacity: 0, duration: 1.2, ease: "power3.out"
+        });
+        gsap.from('.scroll-reveal-right', {
+            scrollTrigger: { trigger: '#story', start: "top 75%" },
+            x: 50, opacity: 0, duration: 1.2, ease: "power3.out", delay: 0.2
+        });
+
+        // Product Stagger
+        gsap.utils.toArray('.product-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: { trigger: card, start: "top 90%" },
+                y: 50, opacity: 0, duration: 1, ease: "power3.out"
+            });
+        });
+
+        // Navbar Background on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-[#FFF0F5]/90', 'backdrop-blur-md', 'shadow-sm');
+            } else {
+                nav.classList.remove('bg-[#FFF0F5]/90', 'backdrop-blur-md', 'shadow-sm');
+            }
+        });
+
+    </script>
+</body>
+</html>
